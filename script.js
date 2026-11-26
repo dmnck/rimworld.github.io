@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchStatus = document.getElementById('searchStatus');
   const themeBtn = document.getElementById('themeToggle');
   const toast = document.getElementById('toast');
+  const tooltip = document.getElementById('tooltip');
+  const itemStats = window.ITEM_STATS || {};
   const sections = Array.from(document.querySelectorAll('section.wiki-section'));
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
 
@@ -36,10 +38,43 @@ document.addEventListener('DOMContentLoaded', () => {
     toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
   }
 
+  function positionTooltip(e) {
+    const pad = 14;
+    const rect = tooltip.getBoundingClientRect();
+    let x = e.clientX + pad;
+    let y = e.clientY + pad;
+    if (x + rect.width > window.innerWidth - 10) {
+      x = Math.max(10, e.clientX - rect.width - pad);
+    }
+    if (y + rect.height > window.innerHeight - 10) {
+      y = Math.max(10, e.clientY - rect.height - pad);
+    }
+    tooltip.style.left = `${x}px`;
+    tooltip.style.top = `${y}px`;
+  }
+
   document.querySelectorAll('.item').forEach((el) => {
-    el.title = 'Нажми, чтобы скопировать название';
+    const name = el.childNodes[0].textContent.trim();
+    const stat = itemStats[name];
+    el.title = stat ? '' : 'Нажми, чтобы скопировать название';
+
+    if (stat) {
+      el.addEventListener('mouseenter', (e) => {
+        tooltip.innerHTML =
+          `<div class="tooltip-kind">${stat.kind}</div>` +
+          `<div class="tooltip-title">${name}</div>` +
+          stat.lines.map((l) => `<div class="tooltip-line">• ${l}</div>`).join('');
+        tooltip.style.display = 'block';
+        positionTooltip(e);
+      });
+      el.addEventListener('mousemove', positionTooltip);
+      el.addEventListener('mouseleave', () => {
+        tooltip.style.display = 'none';
+      });
+    }
+
     el.addEventListener('click', () => {
-      const text = el.dataset.copy || el.childNodes[0].textContent.trim();
+      const text = el.dataset.copy || name;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => showToast(`СКОПИРОВАНО: ${text}`));
       } else {

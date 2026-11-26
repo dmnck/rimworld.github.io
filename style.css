@@ -43,20 +43,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Subtle CRT scanline overlay */
-.crt-overlay {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0) 0px,
-    rgba(0, 0, 0, 0) 2px,
-    rgba(0, 0, 0, 0.18) 3px,
-    rgba(0, 0, 0, 0.18) 4px
-  );
-}
+/* CRT scanline overlay disabled */
 
 /* Top header */
 .topbar {
@@ -395,6 +382,42 @@ tr:hover td {
 .toast.show {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Terminal Tooltip */
+.tooltip {
+  position: fixed;
+  z-index: 10001;
+  max-width: 360px;
+  padding: 10px 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--fg);
+  color: var(--fg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.85), 0 0 12px var(--shadow);
+  font-size: 12px;
+  line-height: 1.45;
+  pointer-events: none;
+  display: none;
+}
+
+.tooltip-title {
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.tooltip-kind {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--warn);
+  margin-bottom: 4px;
+}
+
+.tooltip-line {
+  margin: 2px 0;
 }
 
 @media (max-width: 900px) {
