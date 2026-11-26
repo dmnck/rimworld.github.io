@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIMCONNECT // TERMINAL WIKI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span>&gt;_ RIMCONNECT // TERMINAL WIKI</span>
+      <span class="cursor" aria-hidden="true"></span>
+    </div>
+    <div class="controls">
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Поиск: предмет, раса, класс..." autocomplete="off">
+        <button id="clearSearch" class="clear-btn" title="Очистить">[X]</button>
+      </div>
+      <button id="themeToggle" class="btn">[CRT: GREEN]</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">// КАТАЛОГ СИСТЕМЫ</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#lootboxes">🎁 Лутбоксы и ящики</a></li>
+        <li><a class="nav-link" href="#roles">🧭 Выбор боевой роли</a></li>
+        <li><a class="nav-link" href="#human">🧑 Раса: Человек</a></li>
+        <li><a class="nav-link" href="#ratkin">🐭 Раса: Раткин</a></li>
+        <li><a class="nav-link" href="#wolfein">🐺 Раса: Вульфен</a></li>
+        <li><a class="nav-link" href="#kiiro">🐱 Раса: Кииро</a></li>
+        <li><a class="nav-link" href="#miho">🦊 Раса: Михо</a></li>
+        <li><a class="nav-link" href="#work">🛠️ Мирные профессии</a></li>
+        <li><a class="nav-link" href="#implants">🧠 Импланты</a></li>
+        <li><a class="nav-link" href="#psykers">🔮 Псайкеры (VPE)</a></li>
+        <li><a class="nav-link" href="#resources">📦 Ресурсы колонии</a></li>
+      </ul>
+      <div class="sidebar-meta">
+        <div><strong>ПОДСКАЗКА:</strong></div>
+        <div>Нажми на любой предмет в рамке, чтобы скопировать его точное название для поиска в магазине.</div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="wiki-hero">
+        <h1>ПАМЯТКА ЗРИТЕЛЯ: ЧТО ОТПРАВИТЬ ПЕШКЕ В RIMWORLD</h1>
+        <div>Одностраничная база знаний по магазину зрителей <strong>RimConnect</strong>. Выбирай расу, боевой или мирный класс пешки и ориентируйся по стоимости в серебре.</div>
+        <div class="economy-bar">
+          <span class="stat-pill">ФАРМ: 30 СЕРЕБРА / 2 МИН</span>
+          <span class="stat-pill">СКОРОСТЬ: 900 / ЧАС</span>
+          <span class="stat-pill">ПОТОЛОК СНАРЯЖЕНИЯ: 8000</span>
+          <span class="stat-pill">КЛИК ПО ПРЕДМЕТУ = КОПИРОВАТЬ</span>
+        </div>
+      </div>
+
+      <div id="searchStatus" class="search-status"></div>
+
+      <!-- ЛУТБОКСЫ -->
+      <section id="lootboxes" class="wiki-section">
+        <div class="section-header">
+          <h2>🎁 01. ЛУТБОКСЫ, ЯЩИКИ И КОНТЕЙНЕРЫ</h2>
+          <span class="tag">ЕСЛИ НЕ ЗНАЕШЬ, ЧТО ВЫБРАТЬ</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Предмет</th><th>Цена</th><th>Что внутри / Описание</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="item">лутбокс</span></td><td><span class="price">160</span></td><td>Простой ящик со случайным набором недорогих, но полезных предметов для старта</td></tr>
+              <tr><td><span class="item">ценный лутбокс</span></td><td><span class="price">800</span></td><td>Премиальный ящик, наполненный ценными товарами и редкими материалами</td></tr>
+              <tr><td><span class="item">очень ценный лутбокс</span></td><td><span class="price">1600</span></td><td>Элитный ящик с исключительно ценными или мощными предметами</td></tr>
+              <tr><td><span class="item">ящик оружия</span></td><td><span class="price">1050</span></td><td>Усиленный ящик с оружием различных технологических уровней</td></tr>
+              <tr><td><span class="item">ящик одежды</span></td><td><span class="price">1050</span></td><td>Ящик, заполненный одеждой, элементами брони и носимым снаряжением</td></tr>
+              <tr><td><span class="item">контейнер префаба</span></td><td><span class="price">250 / 500 / 1000 / 1500</span></td><td>Готовые комнаты и постройки (от простой спальни за 250 до элитной базы с турелями за 1500)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Спасительные события:</strong>
+          <span class="item">Психическое успокоение</span><span class="price">(500)</span> — настроение всей колонии •
+          <span class="item">Метеорит</span><span class="price">(750)</span> — рудная жила на карту •
+          <span class="item">Исцеляющие наниты</span><span class="price">(1000)</span> — лечение ран и болезней.
+        </div>
+      </section>
+
+      <!-- БЫСТРЫЙ ВЫБОР -->
+      <section id="roles" class="wiki-section">
+        <div class="section-header">
+          <h2>🧭 02. БЫСТРЫЙ ВЫБОР КЛАССА</h2>
+          <span class="tag">НАВИГАЦИЯ ПО НАВЫКАМ</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Сильная сторона пешки</th><th>Рекомендуемый класс</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Дальний бой</strong></td><td>🎯 Снайпер / Разведчик, 🔫 Стрелок / Штурмовик, 🛡️ Танк-пулемётчик</td></tr>
+              <tr><td><strong>Ближний бой</strong></td><td>⚔️ Милишник / Берсерк, 🛡️ Танк</td></tr>
+              <tr><td><strong>Пси-связь / Интеллект / Медитация</strong></td><td>🔮 Псайкер (Маг), 🤖 Механитор</td></tr>
+              <tr><td><strong>Мирные навыки (готовка, стройка, наука и т.д.)</strong></td><td>🛠️ См. раздел <a href="#work" style="color:var(--accent)">Мирные профессии</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ЧЕЛОВЕК -->
+      <section id="human" class="wiki-section">
+        <div class="section-header">
+          <h2>🧑 03. РАСА: ЧЕЛОВЕК</h2>
+          <span class="tag">ВАНИЛЬ + DLC + GACHIRIM</span>
+        </div>
+        <div class="callout">Люди могут носить любую стандартную броню, броню из дополнений и снаряжение мода <strong>GachiRim</strong>.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Класс</th><th>Старт (до ~1500)</th><th>Середина (1500–3500)</th><th>Лейтгейм (3500–8000)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🎯 Снайпер</strong></td>
+                <td>
+                  <span class="item">болтовая винтовка</span><span class="price">550</span>
+                  <span class="item">уникальная снайперская винтовка</span><span class="price">800</span>
+                  <span class="item">уникальное энергокопье</span><span class="price">875</span>
+                  <span class="item">гачи винтовка</span><span class="price">900</span>
+                  <span class="item">простой шлем</span><span class="price">600</span>
+                  <span class="item">бронешлем</span><span class="price">675</span>
+                </td>
+                <td>
+                  <span class="item">роскошный разведшлем</span><span class="price">2050</span>
+                  <span class="item">броня «богомола»</span><span class="price">2150</span>
+                  <span class="item">разведброня</span><span class="price">2450</span>
+                  <span class="item">роскошная разведброня</span><span class="price">2900</span>
+                </td>
+                <td><span class="item">Гачи энергокопье</span><span class="price">3800</span></td>
+              </tr>
+              <tr>
+                <td><strong>🔫 Стрелок</strong></td>
+                <td>
+                  <span class="item">уникальный револьвер</span><span class="price">550</span>
+                  <span class="item">дробовик</span><span class="price">750</span>
+                  <span class="item">уникальный автомат</span><span class="price">1050</span>
+                  <span class="item">уникальный тяжелый ПП</span><span class="price">1050</span>
+                </td>
+                <td>
+                  <span class="item">уникальный цепной дробовик</span><span class="price">1650</span>
+                  <span class="item">бронежилет</span><span class="price">1800</span>
+                  <span class="item">роскошный пехотный шлем</span><span class="price">2300</span>
+                  <span class="item">уникальная импульсная винтовка</span><span class="price">2400</span>
+                  <span class="item">гренадерская броня</span><span class="price">2950</span>
+                </td>
+                <td>
+                  <span class="item">гачи автомат</span><span class="price">3750</span>
+                  <span class="item">пехотная броня</span><span class="price">3850</span>
+                  <span class="item">роскошная пехотная броня</span><span class="price">3850</span>
+                  <span class="item">гачи энерговинтовка</span><span class="price">6300</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>🛡️ Танк</strong></td>
+                <td><span class="item">бронежилет</span><span class="price">1800</span></td>
+                <td>
+                  <span class="item">уникальный ручной пулемет</span><span class="price">1600</span>
+                  <span class="item">gachi incinerator</span><span class="price">2250</span>
+                  <span class="item">катафрактарский шлем</span><span class="price">2950</span>
+                </td>
+                <td>
+                  <span class="item">роскошный катафрактарский шлем</span><span class="price">3450</span>
+                  <span class="item">уникальный миниган</span><span class="price">3950</span>
+                  <span class="item">броня «феникса»</span><span class="price">4550</span>
+                  <span class="item">катафрактарская броня</span><span class="price">5000</span>
+                  <span class="item">роскошная катафрактарская броня</span><span class="price">5800</span>
+                  <span class="item">гачи миниган</span><span class="price">8000</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>⚔️ Милишник</strong></td>
+                <td><span class="item">длинный меч</span><span class="price">1500</span></td>
+                <td>
+                  <span class="item">ошейник мастера</span><span class="price">1900</span>
+                  <span class="item">маска мастера</span><span class="price">1900</span>
+                  <span class="item">электромолот</span><span class="price">3200</span>
+                  <span class="item">плазменный меч</span><span class="price">3200</span>
+                  <span class="item">ремни мастера</span><span class="price">3200</span>
+                  <span class="item">мономеч</span><span class="price">3400</span>
+                </td>
+                <td>
+                  <span class="item">рог гачи носорога</span><span class="price">3550</span>
+                  <span class="item">синхроэлектромолот</span><span class="price">4200</span>
+                  <span class="item">плазменный синхромеч</span><span class="price">4200</span>
+                  <span class="item">синхромономеч</span><span class="price">5500</span>
+                  <span class="item">Гачи плазма-меч</span><span class="price">8000</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>🤖 Механитор</strong></td>
+                <td>
+                  <span class="item">канальный ранец</span><span class="price">1450</span>
+                  <span class="item">интеграционная гарнитура</span><span class="price">1450</span>
+                </td>
+                <td><span class="item">шлем мехкомандира</span><span class="price">2100</span></td>
+                <td>
+                  <span class="item">шлем мехлорда</span><span class="price">3950</span>
+                  <span class="item">костюм мехлорда</span><span class="price">5150</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- РАТКИН -->
+      <section id="ratkin" class="wiki-section">
+        <div class="section-header">
+          <h2>🐭 04. РАСА: РАТКИН</h2>
+          <span class="tag">RATKIN</span>
+        </div>
+        <div class="callout">Носят как свою расовую броню и оружие, так и совместимую ванильную экипировку.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Класс</th><th>Оружие</th><th>Броня и экипировка</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🎯 Снайпер</strong></td>
+                <td><span class="item">винтовка раткинов</span><span class="price">950</span> <span class="item">снайперская винтовка раткинов</span><span class="price">1200</span></td>
+                <td><span class="item">Экспедиционный костюм раткинов</span><span class="price">600</span> <span class="item">Шлем от скафандра раткинов</span><span class="price">850</span></td>
+              </tr>
+              <tr>
+                <td><strong>🔫 Стрелок</strong></td>
+                <td><span class="item">винтовка раткинов</span><span class="price">950</span> <span class="item">импульсная винтовка раткинов</span><span class="price">2750</span></td>
+                <td><span class="item">бронешлем раткинов</span><span class="price">600</span> <span class="item">боевой костюм раткинов</span><span class="price">675</span> <span class="item">Форма стража (A)</span><span class="price">925</span> <span class="item">Форма стража (B)</span><span class="price">1350</span></td>
+              </tr>
+              <tr>
+                <td><strong>🛡️ Танк / Рыцарь</strong></td>
+                <td><span class="sub-label">Любое тяжёлое или ближнее оружие</span></td>
+                <td><span class="item">латный шлем раткинов</span><span class="price">1800</span> <span class="item">латный доспех раткинов</span><span class="price">2050</span> <span class="item">Шлем «Бастион» раткинов</span><span class="price">2100</span> <span class="item">Броня «Бастион» раткинов</span><span class="price">4350</span></td>
+              </tr>
+              <tr>
+                <td><strong>⚔️ Милишник</strong></td>
+                <td><span class="item">цепной меч</span><span class="price">3200</span></td>
+                <td><span class="item">шлем с маской раткинов</span><span class="price">1800</span> <span class="item">Платье крестоносца</span><span class="price">3000</span></td>
+              </tr>
+              <tr>
+                <td><strong>🔮 Псайкер / Офицер</strong></td>
+                <td><span class="item">пси-посох</span><span class="price">950</span></td>
+                <td><span class="item">белоснежное пальто раткинов</span><span class="price">1650</span> <span class="item">Диадема</span><span class="price">2150</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ВУЛЬФЕН -->
+      <section id="wolfein" class="wiki-section">
+        <div class="section-header">
+          <h2>🐺 05. РАСА: ВУЛЬФЕН</h2>
+          <span class="tag">WOLFEIN</span>
+        </div>
+        <div class="callout">Самый мощный боевой арсенал: пулемёты, снайперские энергопушки, силовая броня и экзоскелетные щиты.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Класс</th><th>Оружие</th><th>Броня и щиты</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🎯 Снайпер</strong></td>
+                <td>
+                  <span class="item">Снайперская винтовка Вульфенов</span><span class="price">1500</span>
+                  <span class="item">Снайперская энерговинтовка Вульфенов</span><span class="price">2950</span>
+                  <span class="item">Высокоточная снайперская пушка</span><span class="price">4650</span>
+                </td>
+                <td>
+                  <span class="item">Тактическая бейсболка Вульфенов</span><span class="price">600</span>
+                  <span class="item">Прицел ОРА</span><span class="price">600</span>
+                  <span class="item">Боевой шлем «Красная шапочка»</span><span class="price">2900</span>
+                  <span class="item">Униформа разведчика Вульфенов</span><span class="price">2950</span>
+                  <span class="item">Боевой костюм «Красная шапочка»</span><span class="price">3400</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>🔫 Стрелок</strong></td>
+                <td>
+                  <span class="item">Охотничий дробовик Вульфенов</span><span class="price">950</span>
+                  <span class="item">Лёгкий пистолет-пулемёт Вульфенов</span><span class="price">2300</span>
+                  <span class="item">Штурмовая винтовка Вульфенов</span><span class="price">2750</span>
+                  <span class="item">Штурмовая энерговинтовка Вульфенов</span><span class="price">4150</span>
+                  <span class="item">Автоматический энергодробовик Вульфенов</span><span class="price">5450</span>
+                </td>
+                <td>
+                  <span class="item">Военная униформа Вульфенов</span><span class="price">650</span>
+                  <span class="item">Военный шлем Вульфенов</span><span class="price">1800</span>
+                  <span class="item">Силовая разведброня Вульфенов</span><span class="price">6250</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>🛡️ Танк</strong></td>
+                <td>
+                  <span class="item">Гранатомёт Вульфенов</span><span class="price">2050</span>
+                  <span class="item">Лёгкий пулемёт сопротивления</span><span class="price">3550</span>
+                  <span class="item">Двуствольный энергоминиган Вульфенов</span><span class="price">5100</span>
+                  <span class="item">Миниган Вульфенов</span><span class="price">7150</span>
+                </td>
+                <td>
+                  <span class="item">Противоударный щит Вульфенов</span><span class="price">2200</span>
+                  <span class="item">Тяжёлый бронежилет Вульфенов</span><span class="price">2350</span>
+                  <span class="item">Экзоскелетный щит Вульфенов</span><span class="price">3000</span>
+                  <span class="item">Имперская силовая броня стражи</span><span class="price">8000</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>⚔️ Милишник</strong></td>
+                <td>
+                  <span class="item">Силовой топор Вульфенов</span><span class="price">3100</span>
+                  <span class="item">Прототип копьепушки Вульфенов</span><span class="price">3150</span>
+                </td>
+                <td>
+                  <span class="item">Пояс-щит сопротивления</span><span class="price">1650</span>
+                  <span class="item">Экзоскелетный щит Вульфенов (M)</span><span class="price">2450</span>
+                  <span class="item">Пояс-щит Вульфенов</span><span class="price">2500</span>
+                  <span class="item">Броня «Красноглазый»</span><span class="price">4100</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>🔮 Псайкер / 🤖 Механитор / ⚡ Поддержка</strong></td>
+                <td><span class="item">Гаусс-винтовка ОРА</span><span class="price">1250</span> <span class="sub-label">Для оглушения и захвата пленных</span></td>
+                <td>
+                  <span class="item">Прототип усилителя сигнала</span><span class="price">1400</span>
+                  <span class="item">Боевой пси-шлем Вульфенов</span><span class="price">1800</span>
+                  <span class="item">Боевой пси-костюм Вульфенов</span><span class="price">1950</span>
+                  <span class="item">Костюм механитора Вульфенов</span><span class="price">5850</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- КИИРО -->
+      <section id="kiiro" class="wiki-section">
+        <div class="section-header">
+          <h2>🐱 06. РАСА: КИИРО</h2>
+          <span class="tag">ОГРАНИЧЕНИЕ ПО БРОНЕ</span>
+        </div>
+        <div class="callout warn">
+          <strong>ВАЖНО:</strong> Кииро <strong>НЕ МОГУТ</strong> надевать стандартную ванильную броню и шлемы! Покупай им только броню и шлемы Кииро ниже (оружие можно любое).
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Класс</th><th>Оружие</th><th>Броня и ранцы Кииро</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🥷 Разведчик / Стрелок</strong></td>
+                <td><span class="item">прототип высокоточной винтовки кииро</span><span class="price">2800</span> <span class="sub-label">Также подходит любое оружие других рас</span></td>
+                <td>
+                  <span class="item">военный шлем кииро (А)</span><span class="price">675</span>
+                  <span class="item">военный шлем кииро (Б)</span><span class="price">675</span>
+                  <span class="item">легкая нагрудная пластина кииро</span><span class="price">925</span>
+                  <span class="item">теневой ударный костюм кииро</span><span class="price">925</span>
+                  <span class="item">защитные очки кииро</span><span class="price">925</span>
+                  <span class="item">стелс одежда кииро</span><span class="price">1950</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>⚔️ Милишник / Рыцарь</strong></td>
+                <td>
+                  <span class="item">топор кииро</span><span class="price">875</span>
+                  <span class="item">молоток кииро</span><span class="price">1150</span>
+                  <span class="item">когти кииро</span><span class="price">1550</span>
+                  <span class="item">сабля доблести кииро</span><span class="price">2700</span>
+                </td>
+                <td>
+                  <span class="item">пояс-щит кииро</span><span class="price">1650</span>
+                  <span class="item">дуговой пояс-щит кииро</span><span class="price">1650</span>
+                  <span class="item">диадема доблести кииро</span><span class="price">3300</span>
+                  <span class="item">доспехи доблести кииро</span><span class="price">8000</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>🤖 Механитор</strong></td>
+                <td><span class="sub-label">Любое</span></td>
+                <td>
+                  <span class="item">управляющий ранец кииро</span><span class="price">650</span>
+                  <span class="item">матричная гарнитура кииро</span><span class="price">950</span>
+                  <span class="item">канальный ранец кииро</span><span class="price">1450</span>
+                  <span class="item">интеграционная гарнитура кииро</span><span class="price">1450</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- МИХО -->
+      <section id="miho" class="wiki-section">
+        <div class="section-header">
+          <h2>🦊 07. РАСА: МИХО</h2>
+          <span class="tag">MIHO</span>
+        </div>
+        <div class="callout">Огромный выбор собственного огнестрельного, плазменного и холодного оружия, силовой брони и элтекс-одеяний.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Класс</th><th>Оружие</th><th>Броня и экипировка</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🎯 Снайпер / Стрелок</strong></td>
+                <td>
+                  <span class="item">Охотничье ружьё михо</span><span class="price">550</span>
+                  <span class="item">Тяжёлый дробовик михо</span><span class="price">550</span>
+                  <span class="item">Старая пехотная винтовка михо</span><span class="price">700</span>
+                  <span class="item">Пехотная винтовка михо</span><span class="price">1050</span>
+                  <span class="item">Пехотный гранатомёт михо</span><span class="price">1250</span>
+                  <span class="item">Тяжёлая плазменная винтовка михо</span><span class="price">1300</span>
+                  <span class="item">Карабин михо</span><span class="price">1500</span>
+                  <span class="item">Уникальная крупнокалиберная винтовка Михо</span><span class="price">1700</span>
+                  <span class="item">Лёгкий пулемёт михо</span><span class="price">1950</span>
+                  <span class="item">Ускорительная винтовка михо</span><span class="price">2650</span>
+                  <span class="item">Плазменная винтовка михо</span><span class="price">2850</span>
+                  <span class="item">Уникальная плазменная винтовка Михо</span><span class="price">3150</span>
+                  <span class="item">Уникальный укороченный пулемёт Михо</span><span class="price">3300</span>
+                </td>
+                <td>
+                  <span class="item">Костюм пехотинца михо</span><span class="price">800</span>
+                  <span class="item">Компьютер помощи прицеливанию михо</span><span class="price">850</span>
+                  <span class="item">Шлем пехотинца михо</span><span class="price">1800</span>
+                  <span class="item">Элитный шлем пехотинца михо</span><span class="price">1950</span>
+                  <span class="item">Броня пехотинца михо</span><span class="price">2150</span>
+                  <span class="item">Боевой шлем парии михо</span><span class="price">4050</span>
+                  <span class="item">Боевой костюм парии михо</span><span class="price">5550</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>🛡️ Танк / 🤖 Механитор</strong></td>
+                <td><span class="sub-label">Тяжёлое оружие выше</span></td>
+                <td>
+                  <span class="item">Экзоскелет механатора михо</span><span class="price">5100</span>
+                  <span class="item">Тяжёлая броня с экзоскелетом михо</span><span class="price">6950</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>⚔️ Милишник</strong></td>
+                <td>
+                  <span class="item">Силовой молот михо</span><span class="price">800</span>
+                  <span class="item">Одати михо</span><span class="price">2550</span>
+                  <span class="item">Силовой коготь михо</span><span class="price">2650</span>
+                  <span class="item">Плазменный одати михо</span><span class="price">3600</span>
+                </td>
+                <td>
+                  <span class="item">Броня пехотинца михо</span><span class="price">2150</span>
+                  <span class="item">Боевой костюм парии михо</span><span class="price">5550</span>
+                  <span class="item">Тяжёлая броня с экзоскелетом михо</span><span class="price">6950</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>🔮 Псайкер Михо</strong></td>
+                <td>
+                  <span class="item">Элтекс-посох (А)</span><span class="price">950</span>
+                  <span class="item">Элтекс-посох (Б)</span><span class="price">950</span>
+                  <span class="item">Адронная винтовка михо</span><span class="price">1050</span>
+                  <span class="item">Элтекс-секира</span><span class="price">3200</span>
+                </td>
+                <td>
+                  <span class="item">Элтекс-фуражка офицера михо</span><span class="price">600</span>
+                  <span class="item">Элтекс-маска михо</span><span class="price">950</span>
+                  <span class="item">Элтекс-мундир офицера михо</span><span class="price">1250</span>
+                  <span class="item">Плащ колдуньи михо</span><span class="price">1450</span>
+                  <span class="item">Колдовской колпак михо</span><span class="price">1950</span>
+                  <span class="item">Элтекс-одеяние михо (Хранилище энтропии)</span><span class="price">2000</span>
+                  <span class="item">Элтекс-одеяние михо (Тайный щит)</span><span class="price">2700</span>
+                  <span class="sub-label">Расходники: <span class="item">Чай из солнцецвета</span><span class="price">8</span> <span class="item">Сигарета из солнцецвета</span><span class="price">24</span> <span class="item">Отвар из солнцецвета</span><span class="price">75</span></span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- МИРНЫЕ ПРОФЕССИИ -->
+      <section id="work" class="wiki-section">
+        <div class="section-header">
+          <h2>🛠️ 08. МИРНЫЕ (НЕБОЕВЫЕ) ПРОФЕССИИ</h2>
+          <span class="tag">ТРУД И ПРОИЗВОДСТВО</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Профессия</th><th>Импланты</th><th>Одежда, инструменты и оружие</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🍳 Повар</strong></td>
+                <td><span class="item">гастроанализатор</span><span class="price">500</span> <span class="item">циркадный стимулятор</span><span class="price">500</span> <span class="item">бионическая рука</span><span class="price">1000</span> <span class="item">архорука</span><span class="price">2500</span> <span class="item">Гачи рука</span><span class="price">4000</span></td>
+                <td><span class="item">ремни мастера</span><span class="price">3200</span> <span class="sub-label">+50% к скорости всей работы</span></td>
+              </tr>
+              <tr>
+                <td><strong>⛏️ Шахтёр</strong></td>
+                <td><span class="item">рука-бур</span><span class="price">425</span> <span class="item">бионическая нога</span><span class="price">1000</span> <span class="item">архонога</span><span class="price">2500</span></td>
+                <td><span class="item">Силовой молот михо</span><span class="price">800</span> <span class="item">ремни мастера</span><span class="price">3200</span> <span class="sub-label">Силовой молот даёт +75% к скорости копки</span></td>
+              </tr>
+              <tr>
+                <td><strong>🐾 Животновод</strong></td>
+                <td><span class="item">бионический язык</span><span class="price">500</span> <span class="item">бионическая нога</span><span class="price">1000</span> <span class="item">бионический глаз</span><span class="price">1000</span></td>
+                <td><span class="item">Экспедиционный костюм раткинов</span><span class="price">600</span> <span class="item">ошейник мастера</span><span class="price">1900</span> <span class="sub-label">Ошейник даёт +15% к приручению и +100% социалки</span></td>
+              </tr>
+              <tr>
+                <td><strong>🔬 Учёный</strong></td>
+                <td><span class="item">нейрокалькулятор</span><span class="price">500</span> <span class="item">когнитивный стимулятор</span><span class="price">500</span> <span class="item">циркадный разделитель</span><span class="price">500</span></td>
+                <td><span class="item">ремни мастера</span><span class="price">3200</span></td>
+              </tr>
+              <tr>
+                <td><strong>🔨 Ремесленник / 🎨 Скульптор</strong></td>
+                <td><span class="item">когнитивный стимулятор</span><span class="price">500</span> <span class="item">бионическая рука</span><span class="price">1000</span> <span class="item">бионический глаз</span><span class="price">1000</span> <span class="item">архорука</span><span class="price">2500</span> <span class="item">Гачи рука</span><span class="price">4000</span></td>
+                <td><span class="item">ремни мастера</span><span class="price">3200</span></td>
+              </tr>
+              <tr>
+                <td><strong>🌾 Фермер</strong></td>
+                <td><span class="item">агрорука</span><span class="price">425</span> <span class="item">бионическая нога</span><span class="price">1000</span> <span class="item">архонога</span><span class="price">2500</span></td>
+                <td><span class="item">топор кииро</span><span class="price">875</span> <span class="item">Силовой коготь михо</span><span class="price">2650</span> <span class="sub-label">Топор кииро даёт +50% скорости и +15% урожая</span></td>
+              </tr>
+              <tr>
+                <td><strong>🏗️ Строитель</strong></td>
+                <td><span class="item">бионическая рука</span><span class="price">1000</span> <span class="item">бионическая нога</span><span class="price">1000</span> <span class="item">архорука</span><span class="price">2500</span></td>
+                <td><span class="item">боевой костюм раткинов</span><span class="price">675</span> <span class="item">Отвёртка</span><span class="price">950</span> <span class="item">Гвоздестрел михо</span><span class="price">1050</span> <span class="item">молоток кииро</span><span class="price">1150</span> <span class="item">ремни мастера</span><span class="price">3200</span></td>
+              </tr>
+              <tr>
+                <td><strong>🩺 Медик</strong></td>
+                <td><span class="item">бионическая рука</span><span class="price">1000</span> <span class="item">бионический глаз</span><span class="price">1000</span> <span class="item">архорука</span><span class="price">2500</span> <span class="item">архоглаз</span><span class="price">2500</span></td>
+                <td><span class="item">военный шлем медика кииро</span><span class="price">675</span> <span class="item">ремни мастера</span><span class="price">3200</span> <span class="item">передовые медикаменты</span><span class="price">50</span> <span class="sub-label">Шлем медика кииро даёт +300% к скорости лечения</span></td>
+              </tr>
+              <tr>
+                <td><strong>💰 Торговец / Переговорщик</strong></td>
+                <td><span class="item">бионический язык</span><span class="price">500</span> <span class="item">корректор фигуры</span><span class="price">500</span> <span class="item">эстетичный нос</span><span class="price">585</span></td>
+                <td><span class="item">Элтекс-фуражка офицера михо</span><span class="price">600</span> <span class="item">Элтекс-маска михо</span><span class="price">950</span> <span class="item">Элтекс-мундир офицера михо</span><span class="price">1250</span> <span class="item">белоснежное пальто раткинов</span><span class="price">1650</span> <span class="item">ошейник мастера</span><span class="price">1900</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ИМПЛАНТЫ -->
+      <section id="implants" class="wiki-section">
+        <div class="section-header">
+          <h2>🧠 09. ИМПЛАНТЫ (ДЛЯ ВСЕХ РАС)</h2>
+          <span class="tag">БИОНИКА → АРХОТЕХ → ГАЧИ</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Назначение</th><th>Бионика</th><th>Архотех</th><th>Гачи</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Глаза</strong> (точность)</td><td><span class="item">бионический глаз</span><span class="price">1000</span></td><td><span class="item">архоглаз</span><span class="price">2500</span></td><td><span class="item">Гачи глаз</span><span class="price">4000</span></td></tr>
+              <tr><td><strong>Ноги</strong> (скорость)</td><td><span class="item">бионическая нога</span><span class="price">1000</span></td><td><span class="item">архонога</span><span class="price">2500</span></td><td><span class="item">Гачи нога</span><span class="price">4000</span></td></tr>
+              <tr><td><strong>Руки</strong> (работа и ближний бой)</td><td><span class="item">бионическая рука</span><span class="price">1000</span></td><td><span class="item">архорука</span><span class="price">2500</span></td><td><span class="item">Гачи рука</span><span class="price">4000</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Выживаемость (танкам и милишникам):</strong>
+          <span class="item">исцелитель</span><span class="price">500</span>
+          <span class="item">коагулятор</span><span class="price">500</span>
+          <span class="item">бионическое сердце</span><span class="price">1000</span>
+          <span class="item">бионический позвоночник</span><span class="price">1000</span>
+          <span class="item">Гачи сердце</span><span class="price">2000</span>
+          <span class="item">Гачи позвоночник</span><span class="price">2500</span>
+          <span class="item">Гачи грудная пластина</span><span class="price">3000</span>
+        </div>
+      </section>
+
+      <!-- ПСАЙКЕРЫ -->
+      <section id="psykers" class="wiki-section">
+        <div class="section-header">
+          <h2>🔮 10. ПСАЙКЕРЫ (VANILLA PSYCASTS EXPANDED)</h2>
+          <span class="tag">21 ПУТЬ МАГИИ</span>
+        </div>
+        <div class="callout">
+          <strong>Чтобы сделать пешку магом:</strong> отправь <span class="item">нейроформер пси-связи</span><span class="price">1200</span>.<br>
+          <strong>Импланты для псайкера:</strong>
+          <span class="item">пси-сенсибилизатор</span><span class="price">750</span> (сила и запас магии),
+          <span class="item">пси-гармонайзер</span><span class="price">750</span> (настроение союзникам),
+          <span class="item">gachilink</span><span class="price">10000</span>.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Путь (класс)</th><th>Специализация</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Защитник</strong></td><td>Лечение ран, щиты, спасение раненых в бою</td></tr>
+              <tr><td><strong>Воевода</strong></td><td>Боевые баффы на скорость, урон и прыжки в ближний бой</td></tr>
+              <tr><td><strong>Шагающий</strong></td><td>Телепортация себя, союзников и врагов</td></tr>
+              <tr><td><strong>Испепелитель</strong></td><td>Огонь, взрывы и поджог толп врагов</td></tr>
+              <tr><td><strong>Хладомант</strong></td><td>Лёд, заморозка и замедление противников</td></tr>
+              <tr><td><strong>Электролорд</strong></td><td>Электро-урон, оглушение и бури</td></tr>
+              <tr><td><strong>Хрономант</strong></td><td>Управление временем (ускорение, откат способностей, старение врагов)</td></tr>
+              <tr><td><strong>Некромант</strong></td><td>Воскрешение, вытягивание жизни, некро-проклятия</td></tr>
+              <tr><td><strong>Техномант</strong></td><td>Ремонт снаряжения, взлом мехов, бафф турелей</td></tr>
+              <tr><td><strong>Архотек-псионик</strong></td><td>Телекинез, пси-удары и контроль разума врагов</td></tr>
+              <tr><td><strong>Архонт</strong></td><td>Лидерство, ауры на мораль, торговлю и вербовку</td></tr>
+              <tr><td><strong>Эмпат</strong></td><td>Поднятие настроения и снятие нервных срывов</td></tr>
+              <tr><td><strong>Гармонист</strong></td><td>Перераспределение пси-энергии и эмоций между пешками</td></tr>
+              <tr><td><strong>Тенеходец</strong></td><td>Невидимость, тени, удары из скрытности</td></tr>
+              <tr><td><strong>Голос природы</strong></td><td>Призыв/приручение животных и рост растений</td></tr>
+              <tr><td><strong>Гемопсионик</strong> *(аддон)*</td><td>Магия крови (вампиризм и усиления через кровь)</td></tr>
+              <tr><td><strong>Кукловод</strong> *(аддон)*</td><td>Контроль сознания и превращение пешек в «марионеток»</td></tr>
+              <tr><td><strong>Вестник Чёрного улья</strong> *(аддон)*</td><td>Призыв и баффы насекомых Чёрного улья</td></tr>
+              <tr><td><strong>Окулист</strong> *(аддон)*</td><td>Пси-лучи и ментальные атаки глазами</td></tr>
+              <tr><td><strong>Опустошитель</strong> *(аддон)*</td><td>Разрушительная боевая магия по площади</td></tr>
+              <tr><td><strong>Ксеновидящий</strong> *(аддон)*</td><td>Работа с генами, мутациями и ксенотипами</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- РЕСУРСЫ -->
+      <section id="resources" class="wiki-section">
+        <div class="section-header">
+          <h2>📦 11. ОБЩИЕ РЕСУРСЫ ДЛЯ КОЛОНИИ</h2>
+          <span class="tag">ВСЕГДА ПОЛЕЗНО</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Категория</th><th>Предметы</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Медицина</strong></td>
+                <td>
+                  <span class="item">лекарственные травы</span><span class="price">10</span>
+                  <span class="item">медикаменты</span><span class="price">18</span>
+                  <span class="item">передовые медикаменты</span><span class="price">50</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Крафт и стройка</strong></td>
+                <td>
+                  <span class="item">пласталь</span><span class="price">10</span>
+                  <span class="item">золото</span><span class="price">10</span>
+                  <span class="item">компонент</span><span class="price">32</span>
+                  <span class="item">продвинутый компонент</span><span class="price">200</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
