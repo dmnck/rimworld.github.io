@@ -420,6 +420,81 @@ tr:hover td {
   margin: 2px 0;
 }
 
+/* Interactive Role Builder */
+.builder {
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--fg-dim);
+  box-shadow: 0 0 12px var(--shadow);
+}
+
+.builder-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 10px;
+  letter-spacing: 0.03em;
+}
+
+.builder-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.builder-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+  flex: 1;
+}
+
+.builder-field label {
+  font-size: 11px;
+  color: var(--fg-dim);
+  text-transform: uppercase;
+}
+
+.builder-field select {
+  padding: 7px 10px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  font-family: var(--font);
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.builder-field select:focus {
+  border-color: var(--fg);
+}
+
+.builder-result {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px dashed var(--border);
+}
+
+.builder-group {
+  margin-bottom: 8px;
+}
+
+.builder-group:last-child {
+  margin-bottom: 0;
+}
+
+.builder-group-label {
+  font-size: 11px;
+  color: var(--warn);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: block;
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
