@@ -9,21 +9,33 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span>&gt;_ RIMCONNECT // TERMINAL WIKI</span>
-      <span class="cursor" aria-hidden="true"></span>
+      <span class="brand-bar"></span>
+      <span class="brand-text">RIMCONNECT</span>
+      <span class="brand-sub">// VIEWER GUIDE</span>
     </div>
     <div class="controls">
       <div class="search-box">
-        <input id="searchInput" type="text" placeholder="Поиск: предмет, раса, класс..." autocomplete="off">
-        <button id="clearSearch" class="clear-btn" title="Очистить">[X]</button>
+        <input id="searchInput" type="text" placeholder="Поиск (нажми /): предмет, черта, имплант..." autocomplete="off">
+        <button id="clearSearch" class="clear-btn" title="Очистить">✕</button>
       </div>
-      <button id="themeToggle" class="btn">[CRT: GREEN]</button>
+      <button id="themeToggle" class="btn">ACCENT: GOLD</button>
     </div>
   </header>
 
+  <nav class="tabs-bar" aria-label="Разделы сайта">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="guide">📖 Памятка (Снаряжение)</button>
+      <button class="tab-btn" data-tab="traits">★ Черты <span id="traitsCount" class="tab-count">0</span></button>
+      <button class="tab-btn" data-tab="implants-cat">🦾 Импланты <span id="implantsCount" class="tab-count">0</span></button>
+    </div>
+  </nav>
+
+  <div id="searchStatus" class="search-status" style="max-width:1400px;margin:14px auto 0;"></div>
+
+  <div id="tab-guide" class="tab-panel active">
   <div class="layout">
     <aside class="sidebar">
-      <div class="sidebar-title">// КАТАЛОГ СИСТЕМЫ</div>
+      <div class="sidebar-eyebrow">INDEX // РАЗДЕЛЫ</div>
       <ul class="nav-list">
         <li><a class="nav-link" href="#lootboxes">🎁 Лутбоксы и ящики</a></li>
         <li><a class="nav-link" href="#roles">🧭 Выбор боевой роли</a></li>
@@ -38,26 +50,33 @@
         <li><a class="nav-link" href="#resources">📦 Ресурсы колонии</a></li>
       </ul>
       <div class="sidebar-meta">
-        <div><strong>ПОДСКАЗКА:</strong></div>
-        <div>Нажми на любой предмет в рамке, чтобы скопировать его точное название для поиска в магазине.</div>
+        <strong>Навигация</strong>
+        Наведи на любой предмет, чтобы увидеть его реальные статы. Клик по предмету копирует название в буфер обмена.
       </div>
     </aside>
 
     <main class="content">
-      <div class="wiki-hero">
-        <h1>ПАМЯТКА ЗРИТЕЛЯ: ЧТО ОТПРАВИТЬ ПЕШКЕ В RIMWORLD</h1>
-        <div>Одностраничная база знаний по магазину зрителей <strong>RimConnect</strong>. Выбирай расу, боевой или мирный класс пешки и ориентируйся по стоимости в серебре.</div>
-        <div class="economy-bar">
-          <span class="stat-pill">ФАРМ: 30 СЕРЕБРА / 2 МИН</span>
-          <span class="stat-pill">СКОРОСТЬ: 900 / ЧАС</span>
-          <span class="stat-pill">ПОТОЛОК СНАРЯЖЕНИЯ: 8000</span>
-          <span class="stat-pill">КЛИК ПО ПРЕДМЕТУ = КОПИРОВАТЬ</span>
+      <div class="hud-frame wiki-hero">
+        <div>
+          <div class="hero-accent-line"></div>
+          <div class="hero-eyebrow">RIMCONNECT</div>
+          <h1>STREAM VIEWER GUIDE</h1>
+          <div class="hero-lead">Модульный справочник магазина зрителей для сборки с расами Ratkin, Wolfein, Kiiro, Miho и GachiRim. Выбери расу и класс пешки, чтобы подобрать снаряжение.</div>
+          <div class="economy-bar">
+            <span class="pill">30 СЕРЕБРА / 2 МИН</span>
+            <span class="pill cyan">900 В ЧАС</span>
+            <span class="pill mint">КЛИК = КОПИРОВАТЬ</span>
+          </div>
+        </div>
+        <div class="tile-matrix" aria-hidden="true">
+          <div class="tile lit-cyan">🎯</div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div>
+          <div class="tile"></div><div class="tile lit-amber">⚔️</div><div class="tile"></div><div class="tile"></div><div class="tile"></div>
+          <div class="tile"></div><div class="tile"></div><div class="tile lit-teal">🔮</div><div class="tile"></div><div class="tile"></div>
+          <div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile lit-green">🛠️</div><div class="tile"></div>
+          <div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile lit-cyan">🧬</div>
         </div>
       </div>
 
-      <div id="searchStatus" class="search-status"></div>
-
-      <!-- ЛУТБОКСЫ -->
       <section id="lootboxes" class="wiki-section">
         <div class="section-header">
           <h2>🎁 01. ЛУТБОКСЫ, ЯЩИКИ И КОНТЕЙНЕРЫ</h2>
@@ -352,8 +371,9 @@
           <strong>ВАЖНО:</strong> Кииро <strong>НЕ МОГУТ</strong> надевать стандартную ванильную броню и шлемы! Покупай им только броню и шлемы Кииро ниже (оружие можно любое).
         </div>
 
-        <div class="builder" data-race="kiiro">
-          <div class="builder-title">&gt;_ КОНСТРУКТОР СНАРЯЖЕНИЯ: КИИРО</div>
+        <div class="hud-frame builder" data-race="kiiro">
+          <div class="eyebrow">INTERACTIVE LOADOUT</div>
+          <div class="section-header" style="margin-bottom:12px;"><h2 style="font-size:17px;">Конструктор снаряжения: Кииро</h2></div>
           <div class="builder-controls">
             <div class="builder-field">
               <label for="kiiro-type">1. Тип роли</label>
@@ -379,8 +399,9 @@
         </div>
         <div class="callout">Огромный выбор собственного огнестрельного, плазменного и холодного оружия, силовой брони и элтекс-одеяний. Выбери роль в конструкторе ниже.</div>
 
-        <div class="builder" data-race="miho">
-          <div class="builder-title">&gt;_ КОНСТРУКТОР СНАРЯЖЕНИЯ: МИХО</div>
+        <div class="hud-frame builder" data-race="miho">
+          <div class="eyebrow">INTERACTIVE LOADOUT</div>
+          <div class="section-header" style="margin-bottom:12px;"><h2 style="font-size:17px;">Конструктор снаряжения: Михо</h2></div>
           <div class="builder-controls">
             <div class="builder-field">
               <label for="miho-type">1. Тип роли</label>
@@ -570,10 +591,72 @@
       </section>
     </main>
   </div>
+  </div><!-- /#tab-guide -->
+
+  <!-- Вкладка: ЧЕРТЫ -->
+  <div id="tab-traits" class="tab-panel">
+    <div class="catalog-wrap">
+      <div class="hud-frame catalog-header">
+        <div>
+          <div class="eyebrow">TRAIT DATABASE</div>
+          <h2 class="catalog-title">Все черты персонажей</h2>
+          <div class="hero-lead">Полный справочник черт из RimWorld, DLC и установленных модов: описание, модификаторы характеристик, бонусы к навыкам и конфликты.</div>
+        </div>
+        <div class="catalog-filters">
+          <div class="builder-field">
+            <label for="traitModFilter">Мод / DLC</label>
+            <select id="traitModFilter"><option value="all">Все моды</option></select>
+          </div>
+        </div>
+      </div>
+      <div id="traitsGrid" class="catalog-grid"></div>
+    </div>
+  </div>
+
+  <!-- Вкладка: ИМПЛАНТЫ -->
+  <div id="tab-implants-cat" class="tab-panel">
+    <div class="catalog-wrap">
+      <div class="hud-frame catalog-header">
+        <div>
+          <div class="eyebrow">BIONICS &amp; IMPLANTS</div>
+          <h2 class="catalog-title">Все импланты и протезы</h2>
+          <div class="hero-lead">Характеристики имплантов, рецепты крафта (из чего делаются) и цена в магазине RimConnect.</div>
+        </div>
+        <div class="catalog-filters">
+          <div class="builder-field">
+            <label for="implantBodyFilter">Часть тела</label>
+            <select id="implantBodyFilter"><option value="all">Все части тела</option></select>
+          </div>
+          <div class="builder-field">
+            <label for="implantModFilter">Мод / DLC</label>
+            <select id="implantModFilter"><option value="all">Все моды</option></select>
+          </div>
+          <div class="builder-field">
+            <label for="implantShopFilter">Наличие в RimConnect</label>
+            <select id="implantShopFilter">
+              <option value="all">Все импланты</option>
+              <option value="shop">Можно заказать</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="implantsGrid" class="catalog-grid"></div>
+    </div>
+  </div>
 
   <div id="toast" class="toast"></div>
   <div id="tooltip" class="tooltip" role="tooltip"></div>
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="hud-frame modal-box">
+      <div class="modal-top">
+        <span id="modalTopTitle" class="modal-top-title"></span>
+        <button id="modalClose" class="btn modal-close" title="Закрыть (Esc)">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
   <script src="stats_data.js"></script>
+  <script src="catalogs_data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -9,23 +9,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const sections = Array.from(document.querySelectorAll('section.wiki-section'));
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
 
-  // Theme toggle (Green CRT <-> Amber CRT)
-  const savedTheme = localStorage.getItem('rc_wiki_theme') || 'green';
-  if (savedTheme === 'amber') {
-    document.documentElement.setAttribute('data-theme', 'amber');
-    themeBtn.textContent = '[CRT: AMBER]';
+  // Accent toggle (Cruesoe Gold <-> Vanilla UI+ Cyan)
+  const savedAccent = localStorage.getItem('rc_wiki_accent') || 'gold';
+  if (savedAccent === 'cyan') {
+    document.documentElement.setAttribute('data-accent', 'cyan');
+    themeBtn.textContent = 'ACCENT: CYAN';
+  } else {
+    themeBtn.textContent = 'ACCENT: GOLD';
   }
 
   themeBtn.addEventListener('click', () => {
-    const isAmber = document.documentElement.getAttribute('data-theme') === 'amber';
-    if (isAmber) {
-      document.documentElement.removeAttribute('data-theme');
-      localStorage.setItem('rc_wiki_theme', 'green');
-      themeBtn.textContent = '[CRT: GREEN]';
+    const isCyan = document.documentElement.getAttribute('data-accent') === 'cyan';
+    if (isCyan) {
+      document.documentElement.removeAttribute('data-accent');
+      localStorage.setItem('rc_wiki_accent', 'gold');
+      themeBtn.textContent = 'ACCENT: GOLD';
     } else {
-      document.documentElement.setAttribute('data-theme', 'amber');
-      localStorage.setItem('rc_wiki_theme', 'amber');
-      themeBtn.textContent = '[CRT: AMBER]';
+      document.documentElement.setAttribute('data-accent', 'cyan');
+      localStorage.setItem('rc_wiki_accent', 'cyan');
+      themeBtn.textContent = 'ACCENT: CYAN';
+    }
+  });
+
+  // Press '/' to focus search
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== searchInput) {
+      e.preventDefault();
+      searchInput.focus();
     }
   });
 
@@ -224,10 +234,295 @@ document.addEventListener('DOMContentLoaded', () => {
     populateRoles();
   });
 
-  // Live filter search
+  // Tabs switching
+  const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+  const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+  let activeTab = 'guide';
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.dataset.tab;
+      tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      tabPanels.forEach((p) => p.classList.toggle('active', p.id === `tab-${activeTab}`));
+      runSearch();
+    });
+  });
+
+  // Render Traits & Implants Catalogs
+  const traitsData = window.TRAITS_CATALOG || [];
+  const implantsData = window.IMPLANTS_CATALOG || [];
+  const traitsCountEl = document.getElementById('traitsCount');
+  const implantsCountEl = document.getElementById('implantsCount');
+  const traitsGrid = document.getElementById('traitsGrid');
+  const implantsGrid = document.getElementById('implantsGrid');
+  const traitModFilter = document.getElementById('traitModFilter');
+  const implantBodyFilter = document.getElementById('implantBodyFilter');
+  const implantModFilter = document.getElementById('implantModFilter');
+  const implantShopFilter = document.getElementById('implantShopFilter');
+
+  if (traitsCountEl) traitsCountEl.textContent = traitsData.length;
+  if (implantsCountEl) implantsCountEl.textContent = implantsData.length;
+
+  function fillModSelect(sel, data, allLabel) {
+    if (!sel) return;
+    sel.innerHTML = `<option value="all">${allLabel} (${data.length})</option>`;
+    const counts = {};
+    data.forEach((d) => {
+      counts[d.mod] = (counts[d.mod] || 0) + 1;
+    });
+    Object.keys(counts).sort().forEach((m) => {
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.textContent = `${m} (${counts[m]})`;
+      sel.appendChild(opt);
+    });
+  }
+  fillModSelect(traitModFilter, traitsData, 'Все моды');
+  fillModSelect(implantModFilter, implantsData, 'Все моды');
+
+  if (implantBodyFilter) {
+    implantBodyFilter.innerHTML = `<option value="all">Все части тела (${implantsData.length})</option>`;
+    const partCounts = {};
+    implantsData.forEach((im) => {
+      (im.bodyParts || []).forEach((p) => {
+        partCounts[p] = (partCounts[p] || 0) + 1;
+      });
+    });
+    Object.keys(partCounts).sort().forEach((p) => {
+      const opt = document.createElement('option');
+      opt.value = p;
+      opt.textContent = `${p} (${partCounts[p]})`;
+      implantBodyFilter.appendChild(opt);
+    });
+  }
+
+  if (implantShopFilter) {
+    const inShopCount = implantsData.filter((im) => im.price).length;
+    implantShopFilter.innerHTML =
+      `<option value="all">Все импланты (${implantsData.length})</option>` +
+      `<option value="shop">Можно заказать (${inShopCount})</option>`;
+  }
+
+  function getModClass(mod) {
+    const m = (mod || '').toLowerCase();
+    if (m === 'core') return 'mod-core';
+    if (m === 'royalty') return 'mod-royalty';
+    if (m === 'biotech') return 'mod-biotech';
+    if (m === 'ideology') return 'mod-ideology';
+    if (m === 'anomaly') return 'mod-anomaly';
+    if (m === 'odyssey') return 'mod-odyssey';
+    return 'mod-other';
+  }
+
+  // Modal logic
+  const detailModal = document.getElementById('detailModal');
+  const modalTopTitle = document.getElementById('modalTopTitle');
+  const modalBody = document.getElementById('modalBody');
+  const modalClose = document.getElementById('modalClose');
+
+  function closeModal() {
+    if (!detailModal) return;
+    detailModal.classList.remove('open');
+    detailModal.setAttribute('aria-hidden', 'true');
+  }
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (detailModal) {
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  function openImplantModal(im) {
+    if (!detailModal) return;
+    modalTopTitle.textContent = im.name;
+    const modCls = getModClass(im.mod);
+    const priceHtml = im.price
+      ? `<div class="cat-tags"><span class="item">${im.name}</span><span class="price">${im.price} серебра</span></div>`
+      : '';
+    const effTag = im.efficiency !== null && im.efficiency !== undefined
+      ? `<span class="tag-pill eff">Эффективность части тела: ${im.efficiency}%</span>` : '';
+    const effList = im.effects.length
+      ? `<div><div class="modal-section-title">Эффекты</div><ul class="cat-list">${im.effects.map((e) => `<li>${e}</li>`).join('')}</ul></div>`
+      : '';
+    const partsHtml = im.bodyParts && im.bodyParts.length
+      ? `<div><div class="modal-section-title">Совместимые части тела (${im.bodyParts.length})</div><div class="modal-recipe-box"><div class="modal-recipe-name">${im.recipeLabel || 'Вживление'}</div><div class="cat-tags">${im.bodyParts.map((bp) => `<span class="tag-pill slot">${bp}</span>`).join('')}</div></div></div>`
+      : '';
+    const stStr = im.stations && im.stations.length ? ` (${im.stations.join(', ')})` : '';
+    const obtainWay = im.price
+      ? `не крафтится — можно купить в магазине RimConnect (${im.price} серебра), у торговцев или в наградах за квесты`
+      : `не крафтится — можно получить у торговцев, в наградах за квесты или в событиях`;
+    const craftHtml = im.craft.length
+      ? `<div><div class="modal-section-title">Крафт${stStr}</div><div class="cat-craft">${im.craft.join(' + ')}</div></div>`
+      : `<div><div class="modal-section-title">Получение</div><div class="cat-desc">${obtainWay}</div></div>`;
+
+    const iconHtml = im.icon ? `<img class="modal-icon" src="${im.icon}" alt="">` : '';
+    modalBody.innerHTML = `
+      <div class="cat-title-wrap">
+        ${iconHtml}
+        <div class="cat-tags">
+          <span class="mod-badge ${modCls}">📦 ${im.mod}</span>
+          ${effTag}
+          <span class="tag-pill">${im.tech}</span>
+        </div>
+      </div>
+      ${priceHtml}
+      ${im.desc ? `<div class="cat-desc">${im.desc}</div>` : ''}
+      ${effList}
+      ${partsHtml}
+      ${craftHtml}
+      <div class="modal-defname">${im.defName}</div>
+    `;
+    modalBody.querySelectorAll('.item').forEach(bindItem);
+    detailModal.classList.add('open');
+    detailModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function openTraitModal(t) {
+    if (!detailModal) return;
+    modalTopTitle.textContent = t.name;
+    const modCls = getModClass(t.mod);
+    const effList = t.effects.length
+      ? `<div><div class="modal-section-title">Эффекты и характеристики</div><ul class="cat-list">${t.effects.map((e) => `<li>${e}</li>`).join('')}</ul></div>`
+      : '';
+    const confHtml = t.conflicts.length
+      ? `<div><div class="modal-section-title">Конфликтует с (${t.conflicts.length})</div><div class="cat-tags">${t.conflicts.map((c) => `<span class="tag-pill">${c}</span>`).join('')}</div></div>`
+      : '';
+
+    modalBody.innerHTML = `
+      <div class="cat-tags">
+        <span class="mod-badge ${modCls}">📦 ${t.mod}</span>
+      </div>
+      ${t.desc ? `<div class="cat-desc">${t.desc}</div>` : ''}
+      ${effList}
+      ${confHtml}
+      <div class="modal-defname">${t.defName}</div>
+    `;
+    detailModal.classList.add('open');
+    detailModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function renderTraits(q) {
+    if (!traitsGrid) return;
+    const modVal = traitModFilter ? traitModFilter.value : 'all';
+    const filtered = traitsData.filter((t) => {
+      if (modVal !== 'all' && t.mod !== modVal) return false;
+      if (!q) return true;
+      return (t.name + ' ' + t.desc + ' ' + t.effects.join(' ') + ' ' + t.mod).toLowerCase().includes(q);
+    });
+    traitsGrid.innerHTML = filtered.map((t, i) => {
+      const modCls = getModClass(t.mod);
+      const effHtml = t.effects.length
+        ? `<ul class="cat-list">${t.effects.slice(0, 4).map((e) => `<li>${e}</li>`).join('')}</ul>`
+        : '';
+      return `<article class="cat-card" data-tidx="${i}">
+        <div class="cat-card-head">
+          <span class="cat-card-title">${t.name}</span>
+          <span class="mod-badge ${modCls}">📦 ${t.mod}</span>
+        </div>
+        ${t.desc ? `<div class="cat-desc cat-desc-clamp">${t.desc}</div>` : ''}
+        ${effHtml}
+        <div class="cat-card-footer"><span class="cat-more">Подробнее →</span></div>
+      </article>`;
+    }).join('');
+    traitsGrid.querySelectorAll('.cat-card').forEach((card, i) => {
+      card.addEventListener('click', () => openTraitModal(filtered[i]));
+    });
+    return filtered.length;
+  }
+
+  function renderImplants(q) {
+    if (!implantsGrid) return;
+    const bodyVal = implantBodyFilter ? implantBodyFilter.value : 'all';
+    const modVal = implantModFilter ? implantModFilter.value : 'all';
+    const shopVal = implantShopFilter ? implantShopFilter.value : 'all';
+    const filtered = implantsData.filter((im) => {
+      if (bodyVal !== 'all' && !(im.bodyParts || []).includes(bodyVal)) return false;
+      if (modVal !== 'all' && im.mod !== modVal) return false;
+      if (shopVal === 'shop' && !im.price) return false;
+      if (!q) return true;
+      return (im.name + ' ' + im.slot + ' ' + im.effects.join(' ') + ' ' + im.craft.join(' ') + ' ' + im.mod).toLowerCase().includes(q);
+    });
+    implantsGrid.innerHTML = filtered.map((im) => {
+      const modCls = getModClass(im.mod);
+      const copyBtn = im.price
+        ? `<button type="button" class="copy-icon-btn" data-copy="${im.name.replace(/"/g, '&quot;')}" title="Копировать название">⧉</button>`
+        : '';
+      const rightHtml = im.price
+        ? `<span class="price">${im.price}</span>`
+        : `<span class="out-of-stock">Нет в наличии</span>`;
+      const slotTag = im.slot ? `<span class="tag-pill slot">${im.slot}</span>` : '';
+      const effTag = im.efficiency !== null && im.efficiency !== undefined
+        ? `<span class="tag-pill eff">Эффективность части тела: ${im.efficiency}%</span>` : '';
+      const techTag = `<span class="tag-pill">${im.tech}</span>`;
+      const iconHtml = im.icon ? `<img class="implant-icon" src="${im.icon}" alt="" loading="lazy">` : '';
+      return `<article class="cat-card ${im.price ? 'has-shop' : ''}">
+        <div class="cat-card-head">
+          <div class="cat-title-wrap">
+            ${iconHtml}
+            <span class="cat-card-title">${im.name}</span>
+            ${copyBtn}
+          </div>
+          ${rightHtml}
+        </div>
+        <div class="cat-tags">
+          <span class="mod-badge ${modCls}">📦 ${im.mod}</span>
+          ${slotTag}
+          ${effTag}
+          ${techTag}
+        </div>
+        ${im.desc ? `<div class="cat-desc cat-desc-clamp">${im.desc}</div>` : ''}
+        <div class="cat-card-footer"><span class="cat-more">Подробнее →</span></div>
+      </article>`;
+    }).join('');
+    implantsGrid.querySelectorAll('.copy-icon-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const text = btn.dataset.copy;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(`СКОПИРОВАНО: ${text}`));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(`СКОПИРОВАНО: ${text}`);
+        }
+      });
+    });
+    implantsGrid.querySelectorAll('.cat-card').forEach((card, i) => {
+      card.addEventListener('click', () => openImplantModal(filtered[i]));
+    });
+    return filtered.length;
+  }
+
+  if (traitModFilter) traitModFilter.addEventListener('change', runSearch);
+  if (implantBodyFilter) implantBodyFilter.addEventListener('change', runSearch);
+  if (implantModFilter) implantModFilter.addEventListener('change', runSearch);
+  if (implantShopFilter) implantShopFilter.addEventListener('change', runSearch);
+
+  // Live filter search across active tab
   function runSearch() {
     const q = searchInput.value.trim().toLowerCase();
     clearBtn.style.display = q ? 'block' : 'none';
+
+    if (activeTab === 'traits') {
+      const cnt = renderTraits(q);
+      searchStatus.style.display = q ? 'block' : 'none';
+      if (q) searchStatus.textContent = `> ЧЕРТЫ // ПО ЗАПРОСУ "${searchInput.value.trim()}" НАЙДЕНО: ${cnt}`;
+      return;
+    }
+
+    if (activeTab === 'implants-cat') {
+      const cnt = renderImplants(q);
+      searchStatus.style.display = q ? 'block' : 'none';
+      if (q) searchStatus.textContent = `> ИМПЛАНТЫ // ПО ЗАПРОСУ "${searchInput.value.trim()}" НАЙДЕНО: ${cnt}`;
+      return;
+    }
 
     if (!q) {
       sections.forEach((sec) => {
@@ -299,6 +594,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ? `> QUERY "${searchInput.value.trim()}" :: НАЙДЕНО СОВПАДЕНИЙ: ${matchCount}`
       : `> QUERY "${searchInput.value.trim()}" :: НИЧЕГО НЕ НАЙДЕНО`;
   }
+
+  renderTraits('');
+  renderImplants('');
 
   searchInput.addEventListener('input', runSearch);
   clearBtn.addEventListener('click', () => {
